@@ -1,0 +1,67 @@
+<% content_for :title, "Account Settings" %>
+
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-7">
+    <div class="card shadow mb-4">
+      <div class="card-header bg-primary text-white">
+        <h2 class="card-title mb-0">Edit Account Settings</h2>
+      </div>
+      <div class="card-body">
+        <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
+          <%= render "devise/shared/error_messages", resource: resource %>
+
+          <div class="mb-3">
+            <%= f.label :email, class: "form-label" %>
+            <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-control" %>
+          </div>
+
+          <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+            <div class="alert alert-warning">
+              Currently waiting confirmation for: <%= resource.unconfirmed_email %>
+            </div>
+          <% end %>
+
+          <div class="mb-3">
+            <%= f.label :password, class: "form-label" %> 
+            <span class="text-muted">(leave blank if you don't want to change it)</span>
+            <%= f.password_field :password, autocomplete: "new-password", class: "form-control" %>
+            <% if @minimum_password_length %>
+              <div class="form-text text-muted"><%= @minimum_password_length %> characters minimum</div>
+            <% end %>
+          </div>
+
+          <div class="mb-3">
+            <%= f.label :password_confirmation, class: "form-label" %>
+            <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-control" %>
+          </div>
+
+          <div class="mb-3">
+            <%= f.label :current_password, class: "form-label" %> 
+            <span class="text-muted">(we need your current password to confirm your changes)</span>
+            <%= f.password_field :current_password, autocomplete: "current-password", class: "form-control" %>
+          </div>
+
+          <div class="d-grid gap-2">
+            <%= f.submit "Update Account", class: "btn btn-primary" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+    
+    <div class="card shadow">
+      <div class="card-header bg-danger text-white">
+        <h3 class="card-title mb-0">Delete Account</h3>
+      </div>
+      <div class="card-body">
+        <p>Once you delete your account, all of your data will be permanently deleted. This action cannot be undone.</p>
+        <div class="d-flex justify-content-between">
+          <%= button_to "Delete my account", registration_path(resource_name), 
+              data: { confirm: "Are you sure? This action cannot be undone.", turbo_confirm: "Are you sure? This action cannot be undone." }, 
+              method: :delete, 
+              class: "btn btn-outline-danger" %>
+          <%= link_to "Back", :back, class: "btn btn-outline-secondary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

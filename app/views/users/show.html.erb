@@ -1,0 +1,37 @@
+<% content_for :title, "User Profile" %>
+
+<div class="row">
+  <div class="col-md-8 mx-auto">
+    <div class="card">
+      <div class="card-header bg-primary text-white">
+        <h1 class="card-title mb-0">User Profile</h1>
+      </div>
+      <div class="card-body">
+        <div class="mb-3">
+          <h5>Account Information</h5>
+          <div class="row mb-2">
+            <div class="col-md-3 fw-bold">Email:</div>
+            <div class="col-md-9"><%= @user.email %></div>
+          </div>
+          <div class="row mb-2">
+            <div class="col-md-3 fw-bold">Member since:</div>
+            <div class="col-md-9"><%= @user.created_at.strftime("%B %d, %Y") %></div>
+          </div>
+          <%# Add more profile details here later %>
+        </div>
+        
+        <div class="mb-3">
+          <h5>Recent Orders</h5>
+          <%# Add order history here %>
+          <p class="text-muted">No recent orders found.</p>
+        </div>
+
+        <div class="d-flex mt-4">
+          <%# Link to edit profile (implement later) %>
+          <%= link_to "Edit Profile", edit_user_registration_path, class: "btn btn-secondary me-2" if defined?(edit_user_registration_path) %>
+          <%= link_to "Back to Products", products_path, class: "btn btn-outline-primary" %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

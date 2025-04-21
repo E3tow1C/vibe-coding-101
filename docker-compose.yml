@@ -1,0 +1,38 @@
+services:
+  db:
+    image: postgres:16 # Use a specific PostgreSQL version
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_USER: postgres # Default user
+      POSTGRES_PASSWORD: password # Use a more secure password in production
+      POSTGRES_DB: ecom_agent_development # Default development DB name
+    ports:
+      - "5432:5432" # Expose PostgreSQL port if needed for external access (optional)
+
+  # web:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.dev
+  #   command: bash -c "yarn build && yarn build:css && bin/dev"
+  #   volumes:
+  #     - .:/app # Mount the current directory into the container
+  #     - /app/node_modules # Use anonymous volume for node_modules
+  #     - /app/app/assets/builds # Use anonymous volume for compiled assets
+  #     - gem_cache:/usr/local/bundle/gems # Persist downloaded gems
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - db
+  #   environment:
+  #     RAILS_ENV: development
+  #     DATABASE_HOST: db
+  #     DATABASE_USER: postgres
+  #     DATABASE_PASSWORD: password
+  #     DATABASE_NAME_DEVELOPMENT: ecom_agent_development
+  #     DATABASE_NAME_TEST: ecom_agent_test
+  #     RAILS_MASTER_KEY: ${RAILS_MASTER_KEY} # Pass the master key from the host environment or a .env file
+
+volumes:
+  postgres_data:
+  gem_cache:
